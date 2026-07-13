@@ -1,3 +1,5 @@
+enum Token {}
+
 #[cfg(test)]
 mod tests {
     use super::*;
