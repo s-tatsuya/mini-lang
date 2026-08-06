@@ -1,4 +1,13 @@
-enum Token {}
+#[derive(Debug, PartialEq)]
+enum Token {
+    Number(i64),
+}
+
+fn lex(input: &str) -> Result<Vec<Token>, String> {
+    let n = input.trim().parse().expect("数字以外は対応していません");
+
+    Ok(vec![Token::Number(n)])
+}
 
 #[cfg(test)]
 mod tests {
@@ -6,4 +15,9 @@ mod tests {
 
     #[test]
     fn is_empty() {}
+
+    #[test]
+    fn empty_token() {
+        assert_eq!(lex("1"), Ok(vec![Token::Number(1)]));
+    }
 }
