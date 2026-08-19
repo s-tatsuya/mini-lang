@@ -19,12 +19,9 @@
             rustfmt
             clippy
             rust-analyzer
-          ] ++ lib.optionals stdenv.isDarwin [
-            libiconv
           ];
 
           env = {
-            RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
             RUST_BACKTRACE = "1";
           };
 
