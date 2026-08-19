@@ -23,25 +23,25 @@ mod tests {
     use super::*;
 
     #[test]
-    fn is_empty() {}
+    fn session0_is_empty() {}
 
     #[test]
-    fn empty_token() {
+    fn session1_empty_token() {
         assert_eq!(lex(""), Ok(vec![]));
     }
 
     #[test]
-    fn number_token() {
+    fn session2_number_token() {
         assert_eq!(lex("1"), Ok(vec![Token::Number(1)]));
     }
 
     #[test]
-    fn number_token_multiple_digits() {
+    fn session3_number_token_multiple_digits() {
         assert_eq!(lex("42"), Ok(vec![Token::Number(42)]));
     }
 
     #[test]
-    fn plus_token() {
+    fn session4_plus_token() {
         assert_eq!(lex("+"), Ok(vec![Token::Plus]));
     }
 }
