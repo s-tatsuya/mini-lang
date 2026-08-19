@@ -1,11 +1,16 @@
 #[derive(Debug, PartialEq)]
 enum Token {
     Number(i64),
+    Plus,
 }
 
 fn lex(input: &str) -> Result<Vec<Token>, String> {
     if input == "" {
         return Ok(vec![]);
+    }
+
+    if input == "+" {
+        return Ok(vec![Token::Plus]);
     }
 
     let n = input.trim().parse().expect("数字以外は対応していません");
@@ -33,5 +38,10 @@ mod tests {
     #[test]
     fn number_token_multiple_digits() {
         assert_eq!(lex("42"), Ok(vec![Token::Number(42)]));
+    }
+
+    #[test]
+    fn plus_token() {
+        assert_eq!(lex("+"), Ok(vec![Token::Plus]));
     }
 }
