@@ -4,6 +4,10 @@ enum Token {
 }
 
 fn lex(input: &str) -> Result<Vec<Token>, String> {
+    if input == "" {
+        return Ok(vec![]);
+    }
+
     let n = input.trim().parse().expect("数字以外は対応していません");
 
     Ok(vec![Token::Number(n)])
@@ -18,6 +22,11 @@ mod tests {
 
     #[test]
     fn empty_token() {
+        assert_eq!(lex(""), Ok(vec![]));
+    }
+
+    #[test]
+    fn number_token() {
         assert_eq!(lex("1"), Ok(vec![Token::Number(1)]));
     }
 }
