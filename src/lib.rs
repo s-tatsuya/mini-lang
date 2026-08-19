@@ -29,4 +29,9 @@ mod tests {
     fn number_token() {
         assert_eq!(lex("1"), Ok(vec![Token::Number(1)]));
     }
+
+    #[test]
+    fn number_token_multiple_digits() {
+        assert_eq!(lex("42"), Ok(vec![Token::Number(42)]));
+    }
 }
