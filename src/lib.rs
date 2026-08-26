@@ -45,3 +45,8 @@ mod tests {
         assert_eq!(lex("+"), Ok(vec![Token::Plus]));
     }
 }
+
+pub fn sovle() -> Result<(), String> {
+    let _ = lex("");
+    Ok(())
+}
