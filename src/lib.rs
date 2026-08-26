@@ -1,3 +1,5 @@
+mod struct_pattern;
+
 #[derive(Debug, PartialEq)]
 enum Token {
     Number(i64),
